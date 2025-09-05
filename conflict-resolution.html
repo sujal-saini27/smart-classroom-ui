@@ -1,0 +1,169 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Inter%3Awght%40400%3B500%3B700%3B900&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<title>Smart Classroom - Conflict Resolution</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-color: #137fec;
+        --secondary-color: #e0efff;
+        --background-color: #f8faff;
+        --text-primary: #1a202c;
+        --text-secondary: #5a677d;
+        --accent-color: #137fec;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-primary);
+      }
+    </style>
+</head>
+<body>
+<div class="relative flex size-full min-h-screen flex-col bg-[var(--background-color)] group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-gray-200 bg-white px-10 py-3">
+<div class="flex items-center gap-4 text-[var(--text-primary)]">
+<div class="text-[var(--primary-color)] size-6">
+<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L2 7V17L12 22L22 17V7L12 2ZM4 8.236L12 12.5L20 8.236V15.764L12 20L4 15.764V8.236ZM19.5 6.472L12 10.5L4.5 6.472L12 4L19.5 6.472Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-[var(--text-primary)] text-lg font-bold leading-tight tracking-[-0.015em]">EduSched</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<div class="flex items-center gap-6">
+<a class="text-[var(--text-secondary)] hover:text-[var(--primary-color)] text-sm font-medium leading-normal transition-colors" href="dashboard.html">Dashboard</a>
+<a class="text-[var(--primary-color)] text-sm font-bold leading-normal" href="conflict-resolution.html">Timetable</a>
+<a class="text-[var(--text-secondary)] hover:text-[var(--primary-color)] text-sm font-medium leading-normal transition-colors" href="data-input.html">Data Input</a>
+<a class="text-[var(--text-secondary)] hover:text-[var(--primary-color)] text-sm font-medium leading-normal transition-colors" href="#">Faculty</a>
+<a class="text-[var(--text-secondary)] hover:text-[var(--primary-color)] text-sm font-medium leading-normal transition-colors" href="#">Students</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full size-10 bg-gray-100 hover:bg-gray-200 text-[var(--text-secondary)] transition-colors">
+<div class="text-[var(--text-secondary)]" data-icon="Bell" data-size="20px" data-weight="regular">
+<svg fill="currentColor" height="20px" viewBox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg">
+<path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"></path>
+</svg>
+</div>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAy7vi2GIAPPqi3LLtYXCiwML7sOsVgTB-OK_eNhXktxmk5TJY9slwC4c0_3ha-FoJJ2WY3yGJmvbiX_f6udVrMFn4s7dUDe3lfa19FPSalwBaHP3FNCaq7rthio5Md4j0oEX4xQntmRXKRn0pvGKDIQXt5WB_yyBbh618wDLzpBCMTmQ-WlKNy-6P-nCkkEQ_zZgoaBVfDIoNWAEiqdNcGXGphiIlRsRc7JaVJiF_9L1r4JZe9dip5JYey9ndxIBZDnyaMcEKncOk0");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 px-8 py-10">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2">
+<div class="flex items-center justify-between mb-6">
+<h1 class="text-3xl font-bold text-[var(--text-primary)]">Conflict Detection & Suggestions</h1>
+</div>
+<div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200 mb-8">
+<h2 class="text-xl font-semibold text-[var(--text-primary)] mb-4">Current Conflicts</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-gray-50">
+<th class="px-4 py-3 text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Conflict Type</th>
+<th class="px-4 py-3 text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Description</th>
+<th class="px-4 py-3 text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Affected Entities</th>
+<th class="px-4 py-3 text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200">
+<tr>
+<td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-[var(--text-primary)]">Room Double Booking</td>
+<td class="px-4 py-4 whitespace-normal text-sm text-[var(--text-secondary)]">Room 201 is booked for 'Calculus I' and 'Physics II' at the same time.</td>
+<td class="px-4 py-4 whitespace-nowrap text-sm text-[var(--text-secondary)]">Room 201, Calculus I, Physics II</td>
+<td class="px-4 py-4 whitespace-nowrap text-sm">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">Active</span>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-[var(--text-primary)]">Faculty Overlap</td>
+<td class="px-4 py-4 whitespace-normal text-sm text-[var(--text-secondary)]">Dr. Evelyn Reed is scheduled to teach 'Advanced Chemistry' and 'Organic Chemistry' simultaneously.</td>
+<td class="px-4 py-4 whitespace-nowrap text-sm text-[var(--text-secondary)]">Dr. Evelyn Reed, Adv. Chemistry...</td>
+<td class="px-4 py-4 whitespace-nowrap text-sm">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">Active</span>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-[var(--text-primary)]">Student Overlap</td>
+<td class="px-4 py-4 whitespace-normal text-sm text-[var(--text-secondary)]">Students in Group A are enrolled in 'Linear Algebra' and 'Discrete Mathematics' at the same time.</td>
+<td class="px-4 py-4 whitespace-nowrap text-sm text-[var(--text-secondary)]">Group A, Linear Algebra...</td>
+<td class="px-4 py-4 whitespace-nowrap text-sm">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">Active</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+<h2 class="text-xl font-semibold text-[var(--text-primary)] mb-4">Drag-and-Drop Timetable Editor</h2>
+<p class="text-[var(--text-secondary)] text-sm mb-6">Drag and drop courses to manually resolve conflicts. The calendar highlights the selected conflict.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<button class="p-2 rounded-full hover:bg-gray-100">
+<svg class="w-5 h-5 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<h3 class="text-base font-semibold text-[var(--text-primary)]">September 2024</h3>
+<div></div>
+</div>
+<div class="grid grid-cols-7 text-center text-xs text-[var(--text-secondary)] font-medium">
+<div class="py-2">S</div><div class="py-2">M</div><div class="py-2">T</div><div class="py-2">W</div><div class="py-2">T</div><div class="py-2">F</div><div class="py-2">S</div>
+</div>
+<div class="grid grid-cols-7 text-center text-sm">
+<div class="py-2 col-start-4">1</div><div class="py-2">2</div><div class="py-2">3</div><div class="py-2">4</div><div class="py-2 text-white bg-[var(--primary-color)] rounded-full w-8 h-8 flex items-center justify-center mx-auto my-1 cursor-pointer">5</div><div class="py-2">6</div><div class="py-2">7</div><div class="py-2">8</div><div class="py-2">9</div><div class="py-2">10</div><div class="py-2">11</div><div class="py-2">12</div><div class="py-2">13</div><div class="py-2">14</div><div class="py-2">15</div><div class="py-2">16</div><div class="py-2">17</div><div class="py-2">18</div><div class="py-2">19</div><div class="py-2">20</div><div class="py-2">21</div><div class="py-2">22</div><div class="py-2">23</div><div class="py-2">24</div><div class="py-2">25</div><div class="py-2">26</div><div class="py-2">27</div><div class="py-2">28</div><div class="py-2">29</div><div class="py-2">30</div>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<div></div>
+<h3 class="text-base font-semibold text-[var(--text-primary)]">October 2024</h3>
+<button class="p-2 rounded-full hover:bg-gray-100">
+<svg class="w-5 h-5 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<div class="grid grid-cols-7 text-center text-xs text-[var(--text-secondary)] font-medium">
+<div class="py-2">S</div><div class="py-2">M</div><div class="py-2">T</div><div class="py-2">W</div><div class="py-2">T</div><div class="py-2">F</div><div class="py-2">S</div>
+</div>
+<div class="grid grid-cols-7 text-center text-sm">
+<div class="py-2 col-start-3">1</div><div class="py-2">2</div><div class="py-2">3</div><div class="py-2">4</div><div class="py-2">5</div><div class="py-2">6</div><div class="py-2">7</div><div class="py-2">8</div><div class="py-2">9</div><div class="py-2">10</div><div class="py-2">11</div><div class="py-2">12</div><div class="py-2">13</div><div class="py-2">14</div><div class="py-2">15</div><div class="py-2">16</div><div class="py-2">17</div><div class="py-2">18</div><div class="py-2">19</div><div class="py-2">20</div><div class="py-2">21</div><div class="py-2">22</div><div class="py-2">23</div><div class="py-2">24</div><div class="py-2">25</div><div class="py-2">26</div><div class="py-2">27</div><div class="py-2">28</div><div class="py-2">29</div><div class="py-2">30</div><div class="py-2">31</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1">
+<div class="sticky top-10">
+<div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+<h2 class="text-xl font-semibold text-[var(--text-primary)] mb-4">Smart Suggestions</h2>
+<div class="space-y-4">
+<div class="p-4 rounded-lg bg-[var(--secondary-color)]/50 border border-[var(--secondary-color)]">
+<div class="flex items-start gap-4">
+<div class="text-[var(--primary-color)] flex items-center justify-center rounded-lg bg-[var(--secondary-color)] shrink-0 size-10 mt-1" data-icon="Buildings" data-size="24px" data-weight="regular"><svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"></path></svg></div>
+<div class="flex-1">
+<p class="text-[var(--text-primary)] text-sm font-medium">Room 201 Double Booking</p>
+<p class="text-[var(--text-secondary)] text-sm">Move 'Physics II' to <span class="font-semibold text-[var(--primary-color)]">Room 202</span>.</p>
+<button class="mt-3 bg-[var(--primary-color)] text-white px-3 py-1.5 rounded-md hover:bg-[var(--accent-color)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-opacity-50 transition-colors duration-200 text-xs font-semibold">Apply Suggestion</button>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-white border border-gray-200 hover:border-[var(--primary-color)] transition-colors">
+<div class="flex items-start gap-4">
+<div class="text-gray-500 flex items-center justify-center rounded-lg bg-gray-100 shrink-0 size-10 mt-1" data-icon="Clock" data-size="24px" data-weight="regular"><svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"></path></svg></div>
+<div class="flex-1">
+<p class="text-[var(--text-primary)] text-sm font-medium">Dr. Evelyn Reed Overlap</p>
+<p class="text-[var(--text-secondary)] text-sm">Reschedule 'Organic Chemistry' to <span class="font-semibold text-gray-700">10-11 AM</span>.</p>
+<button class="mt-3 bg-gray-200 text-[var(--text-secondary)] px-3 py-1.5 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50 transition-colors duration-200 text-xs font-semibold">Apply Suggestion</button>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-white border border-gray-200 hover:border-[var(--primary-color)] transition-colors">
+<div class="flex items-start gap-4">
+<div class="text-gray-500 flex items-center justify-center rounded-lg bg-gray-100 shrink-0 size-10 mt-1" data-icon="Users" data-size="24px" data-weight="regular"><svg fill="currentColor" height="24px" viewBox="0

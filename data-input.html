@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Smart Classroom - Data Input</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #f8f9fa;
+            --background-color: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #dee2e6;
+            --card-background: #ffffff;
+            --input-background: #ffffff;
+            --input-border: #ced4da;
+            --input-focus-border: #80bdff;
+            --button-primary-bg: #007bff;
+            --button-primary-hover-bg: #0056b3;
+            --button-secondary-bg: #6c757d;
+            --button-secondary-hover-bg: #5a6268;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-primary);
+        }
+        .form-input {
+            @apply block w-full rounded-lg border-[var(--input-border)] bg-[var(--input-background)] px-4 py-3 text-base text-[var(--text-primary)] placeholder-[var(--text-secondary)] transition duration-150 ease-in-out focus:border-[var(--input-focus-border)] focus:outline-none focus:ring-1 focus:ring-[var(--input-focus-border)];
+        }
+        .btn {
+            @apply inline-flex items-center justify-center rounded-lg border border-transparent px-4 py-2 text-sm font-medium shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2;
+        }
+        .btn-primary {
+            @apply bg-[var(--button-primary-bg)] text-white hover:bg-[var(--button-primary-hover-bg)] focus:ring-[var(--button-primary-bg)];
+        }
+        .btn-secondary {
+            @apply bg-transparent border-[var(--border-color)] text-[var(--text-primary)] hover:bg-gray-100 focus:ring-gray-300;
+        }
+        .card {
+            @apply bg-[var(--card-background)] rounded-xl border border-[var(--border-color)] shadow-sm;
+        }
+        .section-title {
+            @apply text-xl font-semibold text-[var(--text-primary)] mb-4;
+        }
+    </style>
+</head>
+<body class="bg-[var(--secondary-color)]">
+<div class="flex min-h-screen flex-col bg-[var(--background-color)]">
+<header class="sticky top-0 z-10 flex items-center justify-between whitespace-nowrap border-b border-solid border-[var(--border-color)] bg-white px-8 py-4 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-3xl text-[var(--primary-color)]">school</span>
+<h1 class="text-2xl font-bold text-[var(--text-primary)]">Smart Timetable</h1>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--primary-color)]" href="dashboard.html">Dashboard</a>
+<a class="text-sm font-medium text-[var(--primary-color)]" href="data-input.html">Data Input & Setup</a>
+<a class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--primary-color)]" href="conflict-resolution.html">Timetable</a>
+<a class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--primary-color)]" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="btn btn-secondary rounded-full p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0VvK2K0qFS_qOkjv96W7YjzBBsVl5xHYtQOOkMQ1npMU_-XtplEjRyKq3iKefb5cUM-tUx9pg63u0B7AzbekJX0ptVECYkIeWQB_4kE9K4juuHtwRBUH9Nw6Zms6MsfbGeMoYfm60wNxe8Rj_WGWZ9ivOdqH1s-F-SyCro7Sxw0WcNeseTsS8BY7d_smUfjRQTKCcHl32eVqGchT6V5ppZ1RTFg_T87k_fP3sJ6Yw9L_fMwrihlbiWmI7Q6_H7j4c-CJZ27b-iPev");'></div>
+<div>
+<p class="text-sm font-semibold text-[var(--text-primary)]">Admin</p>
+<a href="index.html" class="text-xs text-[var(--text-secondary)] hover:underline">Logout</a>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow bg-[var(--secondary-color)] p-8">
+<div class="mx-auto max-w-7xl">
+<div class="mb-8">
+<h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)]">Data Input & Timetable Generation</h2>
+<p class="mt-2 text-[var(--text-secondary)]">Manage all core components, set constraints, and generate your optimized timetable.</p>
+</div>
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+<div class="lg:col-span-2 space-y-8">
+<div class="card p-6">
+<h3 class="section-title">Classrooms</h3>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="classroom-name">Name</label><input class="form-input mt-1" id="classroom-name" placeholder="e.g., C-101" type="text"/></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="classroom-capacity">Capacity</label><input class="form-input mt-1" id="classroom-capacity" placeholder="e.g., 60" type="number"/></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="classroom-type">Type</label><select class="form-input mt-1" id="classroom-type"><option>Lecture Hall</option><option>Laboratory</option><option>Seminar Room</option></select></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="classroom-availability">Availability</label><select class="form-input mt-1" id="classroom-availability"><option>All Days</option><option>Weekdays</option><option>Custom</option></select></div>
+</div>
+</div>
+<div class="card p-6">
+<h3 class="section-title">Subjects</h3>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="subject-name">Name</label><input class="form-input mt-1" id="subject-name" placeholder="e.g., Data Structures" type="text"/></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="subject-credits">Credits</label><input class="form-input mt-1" id="subject-credits" placeholder="e.g., 4" type="number"/></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="subject-hours">Hours/Week</label><input class="form-input mt-1" id="subject-hours" placeholder="e.g., 4" type="number"/></div>
+</div>
+</div>
+<div class="card p-6">
+<h3 class="section-title">Batches / Sections</h3>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="batch-program">Program</label><select class="form-input mt-1" id="batch-program"><option>Undergraduate</option><option>Postgraduate</option></select></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="batch-semester">Semester</label><input class="form-input mt-1" id="batch-semester" placeholder="e.g., 3" type="number"/></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="batch-size">Size</label><input class="form-input mt-1" id="batch-size" placeholder="e.g., 75" type="number"/></div>
+</div>
+</div>
+<div class="card p-6">
+<h3 class="section-title">Faculty Availability</h3>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="faculty-name">Faculty Name</label><select class="form-input mt-1" id="faculty-name"><option>Dr. Alan Turing</option><option>Dr. Grace Hopper</option></select></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="faculty-subjects">Subjects Taught</label><input class="form-input mt-1" id="faculty-subjects" placeholder="Select or type subjects" type="text"/></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="faculty-times">Preferred Times</label><input class="form-input mt-1" id="faculty-times" placeholder="e.g., Mon 10am-1pm" type="text"/></div>
+<div><label class="block text-sm font-medium text-[var(--text-secondary)]" for="faculty-leave">Leave Data (Dates)</label><input class="form-input mt-1" id="faculty-leave" type="date"/></div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1 space-y-8">
+<div class="card p-6">
+<h3 class="section-title">Bulk Upload</h3>
+<div class="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-[var(--border-color)] p-8 text-center">
+<span class="material-symbols-outlined text-5xl text-[var(--text-secondary)]">upload_file</span>
+<p class="mt-4 text-sm font-semibold text-[var(--text-primary)]">Drag & drop CSV/Excel files</p>
+<p class="text-xs text-[var(--text-secondary)]">or</p>
+<button class="btn btn-secondary mt-2 text-sm">Browse Files</button>
+</div>
+<div class="mt-4 text-xs text-[var(--text-secondary)]">
+<a class="text-[var(--primary-color)] hover:underline" href="#">Download sample templates</a> to ensure correct formatting.
+                            </div>
+</div>
+<div class="card p-6 sticky top-28">
+<h3 class="section-title">Timetable Generation</h3>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-[var(--text-secondary)]" for="generation-algorithm">Generation Algorithm</label>
+<select class="form-input mt-1" id="generation-algorithm">
+<option>Genetic Algorithm</option>
+<option>Constraint Satisfaction</option>
+<option>Hybrid Approach</option>
+</select>
+</div>
+<div class="flex items-start">
+<div class="flex items-center h-5">
+<input class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded" id="auto-resolve" name="auto-resolve" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-medium text-gray-700" for="auto-resolve">Auto-resolve minor conflicts</label>
+</div>
+</div>
+<a href="conflict-resolution.html" class="btn btn-primary w-full">
+<span class="material-symbols-outlined mr-2">schedule</span>
+    Generate Timetable
+</a>
+<button class="btn btn-secondary w-full">
+<span class="material-symbols-outlined mr-2">save</span>
+    Save All Settings
+</button>
+<button class="btn btn-secondary w-full text-red-600 border-red-300 hover:bg-red-50">
+<span class="material-symbols-outlined mr-2">delete_forever</span>
+    Clear All Data
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body>
+</html>

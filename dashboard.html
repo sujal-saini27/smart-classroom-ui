@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Classroom - Admin Dashboard</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #0e5ea8;
+            --background-color: #1a202c;
+            --text-primary: #e0e7ff;
+            --text-secondary: #a0aec0;
+            --accent-color: #3b82f6;
+            --card-background: #2d3748;
+            --input-background: #4a5568;
+            --input-border: #637488;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body class="bg-[var(--background-color)] text-[var(--text-primary)]">
+<div class="flex min-h-screen">
+<aside class="w-64 bg-[var(--card-background)] p-6 hidden lg:flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-10">
+<div class="bg-[var(--primary-color)] p-2 rounded-lg">
+<span class="material-symbols-outlined text-white text-2xl">school</span>
+</div>
+<h1 class="text-xl font-bold text-white">SmartClass</h1>
+</div>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg bg-[var(--primary-color)] text-white font-semibold" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-700 text-[var(--text-secondary)] hover:text-white transition-colors" href="data-input.html">
+<span class="material-symbols-outlined">edit_square</span>
+<span>Data Input</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-700 text-[var(--text-secondary)] hover:text-white transition-colors" href="conflict-resolution.html">
+<span class="material-symbols-outlined">calendar_month</span>
+<span>Timetable</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-700 text-[var(--text-secondary)] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span>Classrooms</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-700 text-[var(--text-secondary)] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Faculty</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-700 text-[var(--text-secondary)] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Batches</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-700 text-[var(--text-secondary)] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span>Lectures</span>
+</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 p-4 mt-auto border-t border-gray-700">
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvboVCYm3ePnx7NTlUzvwH7sefa2X7If50VrQWMeX2MHqneYO1lsAFcgy-r6NJoHCLRAumKZviwprAfclfyBqqVkWDu5HhlmXxRsROrjwLOvA2nl9ca3BIXI-LkfqzT7DD-8W4wjAEOcyHNpxFdDSG7k2uD9CrnhQFBn1O6EVWUSekP1eZYttdQsPis17mArTjRWBPyBuxj62Zu9AkeCjzrHZn1fTK3DdDHm3-r50LuKr2S1D0z0L4MM4TTYnoeDkKJK23d8f4dJEi"/>
+<div>
+<p class="font-semibold text-white">Admin User</p>
+<a href="index.html" class="text-sm text-[var(--text-secondary)] hover:underline">Logout</a>
+</div>
+</div>
+</aside>
+<main class="flex-1">
+<header class="flex items-center justify-between p-6 border-b border-gray-700">
+<h2 class="text-2xl font-bold text-white">Admin Dashboard</h2>
+<div class="flex items-center gap-4">
+<button class="relative text-[var(--text-secondary)] hover:text-white">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 border-2 border-[var(--background-color)] rounded-full"></span>
+</button>
+<button class="lg:hidden text-[var(--text-secondary)] hover:text-white">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</header>
+<div class="p-6 md:p-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-[var(--card-background)] rounded-xl p-6 flex items-center gap-4">
+<div class="p-3 bg-[var(--primary-color)] bg-opacity-20 rounded-lg text-[var(--primary-color)]">
+<span class="material-symbols-outlined text-3xl">meeting_room</span>
+</div>
+<div>
+<p class="text-sm text-[var(--text-secondary)]">Classrooms</p>
+<p class="text-2xl font-bold text-white">120</p>
+</div>
+</div>
+<div class="bg-[var(--card-background)] rounded-xl p-6 flex items-center gap-4">
+<div class="p-3 bg-green-500 bg-opacity-20 rounded-lg text-green-400">
+<span class="material-symbols-outlined text-3xl">group</span>
+</div>
+<div>
+<p class="text-sm text-[var(--text-secondary)]">Faculty</p>
+<p class="text-2xl font-bold text-white">85</p>
+</div>
+</div>
+<div class="bg-[var(--card-background)] rounded-xl p-6 flex items-center gap-4">
+<div class="p-3 bg-yellow-500 bg-opacity-20 rounded-lg text-yellow-400">
+<span class="material-symbols-outlined text-3xl">groups</span>
+</div>
+<div>
+<p class="text-sm text-[var(--text-secondary)]">Batches</p>
+<p class="text-2xl font-bold text-white">40</p>
+</div>
+</div>
+<div class="bg-[var(--card-background)] rounded-xl p-6 flex items-center gap-4">
+<div class="p-3 bg-purple-500 bg-opacity-20 rounded-lg text-purple-400">
+<span class="material-symbols-outlined text-3xl">history_edu</span>
+</div>
+<div>
+<p class="text-sm text-[var(--text-secondary)]">Total Lectures</p>
+<p class="text-2xl font-bold text-white">2500</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2">
+<h3 class="text-xl font-semibold text-white mb-4">Notifications</h3>
+<div class="space-y-4">
+<div class="bg-[var(--card-background)] rounded-lg p-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-red-500 bg-opacity-20 rounded-full">
+<span class="material-symbols-outlined text-red-400">error</span>
+</div>
+<div>
+<p class="font-semibold text-white">Clash Alert</p>
+<p class="text-sm text-[var(--text-secondary)]">A clash has been detected between two lectures.</p>
+</div>
+</div>
+<a href="conflict-resolution.html" class="text-sm text-[var(--primary-color)] hover:underline font-semibold">Resolve</a>
+</div>
+<div class="bg-[var(--card-background)] rounded-lg p-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-yellow-500 bg-opacity-20 rounded-full">
+<span class="material-symbols-outlined text-yellow-400">pending_actions</span>
+</div>
+<div>
+<p class="font-semibold text-white">Pending Approvals</p>
+<p class="text-sm text-[var(--text-secondary)]">You have 3 pending approvals for faculty requests.</p>
+</div>
+</div>
+<button class="text-sm text-[var(--primary-color)] hover:underline font-semibold">View</button>
+</div>
+<div class="bg-[var(--card-background)] rounded-lg p-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-blue-500 bg-opacity-20 rounded-full">
+<span class="material-symbols-outlined text-blue-400">event_upcoming</span>
+</div>
+<div>
+<p class="font-semibold text-white">Upcoming Classes</p>
+<p class="text-sm text-[var(--text-secondary)]">There are 5 classes scheduled for tomorrow.</p>
+</div>
+</div>
+<button class="text-sm text-[var(--primary-color)] hover:underline font-semibold">Details</button>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-xl font-semibold text-white mb-4">Quick Actions</h3>
+<div class="bg-[var(--card-background)] rounded-lg p-6 space-y-4">
+<a href="data-input.html" class="w-full flex items-center justify-center gap-2 bg-[var(--primary-color)] text-white py-3 px-4 rounded-lg hover:bg-[var(--secondary-color)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-opacity-50 transition duration-200 ease-in-out font-semibold">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Generate Timetable</span>
+</a>
+<a href="data-input.html" class="w-full flex items-center justify-center gap-2 bg-gray-600 text-white py-3 px-4 rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50 transition duration-200 ease-in-out font-semibold">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Upload Data</span>
+</a>
+<a href="conflict-resolution.html" class="w-full flex items-center justify-center gap-2 border border-[var(--primary-color)] text-[var(--primary-color)] py-3 px-4 rounded-lg hover:bg-[var(--primary-color)] hover:text-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-opacity-50 transition duration-200 ease-in-out font-semibold">
+<span class="material-symbols-outlined">visibility</span>
+<span>View Schedule</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

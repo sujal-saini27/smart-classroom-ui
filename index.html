@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartClassroom Login</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #2563eb;
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --input-background: #f1f5f9;
+            --input-border: #cbd5e1;
+            --input-focus-border: #3b82f6;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+        }
+        .login-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .login-form-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .login-image-section {
+            flex: 1;
+            background: linear-gradient(rgba(59, 130, 246, 0.5), rgba(37, 99, 235, 0.7)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&id=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center;
+            background-size: cover;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .login-image-section {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+<div class="login-form-section">
+<div class="w-full max-w-md">
+<div class="text-center mb-10">
+<h1 class="text-3xl font-bold text-[var(--text-primary)]">SmartClassroom</h1>
+<p class="text-[var(--text-secondary)] mt-2">Welcome back! Please login to your account.</p>
+</div>
+<div class="bg-[var(--card-background)] p-8 rounded-xl shadow-md">
+<form>
+<div class="mb-5">
+<label class="block mb-2 text-sm font-medium text-[var(--text-secondary)]" for="username">Username</label>
+<input class="w-full px-4 py-3 rounded-lg bg-[var(--input-background)] border border-[var(--input-border)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-border)] transition duration-200 ease-in-out" id="username" placeholder="Enter your username" type="text"/>
+</div>
+<div class="mb-5">
+<label class="block mb-2 text-sm font-medium text-[var(--text-secondary)]" for="password">Password</label>
+<input class="w-full px-4 py-3 rounded-lg bg-[var(--input-background)] border border-[var(--input-border)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-border)] transition duration-200 ease-in-out" id="password" placeholder="Enter your password" type="password"/>
+</div>
+<div class="flex items-center justify-between mb-6">
+<a class="text-sm text-[var(--primary-color)] hover:underline" href="#">Forgot Password?</a>
+</div>
+<div class="mb-6">
+<p class="text-sm font-medium text-[var(--text-secondary)] mb-3">Select your role:</p>
+<div class="flex items-center justify-between space-x-2">
+<label class="flex-1 text-center cursor-pointer">
+<input class="sr-only peer" name="role" type="radio" value="admin"/>
+<div class="p-3 rounded-lg border border-[var(--input-border)] text-[var(--text-secondary)] peer-checked:bg-[var(--primary-color)] peer-checked:text-white peer-checked:border-[var(--primary-color)] transition-all duration-200">Admin</div>
+</label>
+<label class="flex-1 text-center cursor-pointer">
+<input checked="" class="sr-only peer" name="role" type="radio" value="faculty"/>
+<div class="p-3 rounded-lg border border-[var(--input-border)] text-[var(--text-secondary)] peer-checked:bg-[var(--primary-color)] peer-checked:text-white peer-checked:border-[var(--primary-color)] transition-all duration-200">Faculty</div>
+</label>
+<label class="flex-1 text-center cursor-pointer">
+<input class="sr-only peer" name="role" type="radio" value="student"/>
+<div class="p-3 rounded-lg border border-[var(--input-border)] text-[var(--text-secondary)] peer-checked:bg-[var(--primary-color)] peer-checked:text-white peer-checked:border-[var(--primary-color)] transition-all duration-200">Student</div>
+</label>
+</div>
+</div>
+<a href="dashboard.html" class="block w-full text-center bg-[var(--primary-color)] text-white font-bold py-3 px-4 rounded-lg hover:bg-[var(--secondary-color)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary-color)] transition duration-200 ease-in-out">
+    Login
+</a>
+</form>
+</div>
+</div>
+</div>
+<div class="login-image-section">
+</div>
+</div>
+</body>
+</html>
